@@ -190,7 +190,7 @@ def image(name, alt="", cls="w-full h-auto min-w-0", radius="16px", aspect=None)
     width = [c for c in cls.split() if c.startswith("w-")]
     inner = " ".join(c for c in cls.split() if not c.startswith("w-")) + " w-full"
     return box(['<Image classes="%s" data={{ %s }} />' % (inner, J(data)[1:-1])],
-               cls="%s h-auto min-w-0 flex flex-col overflow-hidden" % (width[0] if width else "w-full"), radius=radius)
+               cls="%s h-auto min-w-0 flex flex-col" % (width[0] if width else "w-full"), radius=radius)
 
 
 def box(children, cls="w-full h-auto min-w-0 flex flex-col", bg=None, radius=None, shadow=None, border=None):
@@ -611,7 +611,9 @@ def page_events():
                      "Come and see our layouts at exhibitions around Scotland. The club calendar lists upcoming shows and events.")
     rt = RT()
     cal = box([h(2, "Club calendar", 30, color=INK),
-               box(["@@CALENDAR@@"], cls="w-full h-auto min-w-0 flex flex-col", bg=PAPER, radius="16px", shadow=SHADOW),
+               box([p("Our shows and club events are listed in the club\u2019s Google Calendar, which is kept up to date throughout the year.",
+                      size=16, color=TEXT)],
+                   cls="w-full h-auto min-w-0 flex flex-col p-6", bg=PAPER, radius="16px", shadow=SHADOW),
                p(rt.a("Open the calendar in Google Calendar", ext_link(CALENDAR)), size=15, color=GREEN, weight=700, links=rt.links)],
               cls="w-full h-auto min-w-0 flex flex-col gap-4")
     rt2 = RT()
