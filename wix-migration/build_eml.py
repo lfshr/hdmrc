@@ -30,7 +30,7 @@ MUTED = "#58625c"
 LINE = "#e4dccd"
 ON_DARK = "#f4f0e8"
 ON_DARK_MUTED = "#b8c4bc"
-FONT = "cabin,sans-serif"
+FONT = "wfont_d1416e_5fa6b0c0267a481e9bf4cf170baf6fbb,wf_5fa6b0c0267a481e9bf4cf170,cabin,sans-serif"
 SHADOW = "0 1px 2px rgba(19,34,27,0.06), 0 12px 32px -14px rgba(19,34,27,0.28)"
 SHADOW_LG = "0 2px 4px rgba(19,34,27,0.06), 0 26px 50px -18px rgba(19,34,27,0.42)"
 PAD_X = "px-[6%]"
@@ -489,7 +489,7 @@ def card_sidings():
 def plate(rows, shows):
     kids = [eyebrow("Layout data", color=BRASS_LIGHT)]
     for k, v in rows:
-        kids.append(box([p(escape(k), size=15, color=ON_DARK_MUTED, cls="w-[90px] min-w-0"), p(escape(v), size=15, color=ON_DARK, weight=700)],
+        kids.append(box([box([p(escape(k), size=15, color=ON_DARK_MUTED)], cls="w-[90px] h-auto min-w-0 flex flex-col"), p(escape(v), size=15, color=ON_DARK, weight=700)],
                         cls="w-full h-auto min-w-0 flex flex-row gap-3"))
     if shows:
         kids.append(eyebrow("Exhibited at", color=BRASS_LIGHT))
