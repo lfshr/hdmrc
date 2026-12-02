@@ -183,15 +183,14 @@ def image(name, alt="", cls="w-full h-auto min-w-0", radius="16px", aspect=None)
         cls += " " + aspect
     else:
         cls += " aspect-[%d/%d]" % (w, hh)
-    ccp = {}
-    if radius:
-        ccp.update(radius_props(radius))
-    data = {"image": {"width": w, "height": hh, "name": alt or name, "uri": "@@IMG:%s@@" % name}}
-    out = '<Image classes="%s"' % cls
-    if ccp:
-        out += " cssCustomProperties={{ %s }}" % J(ccp)[1:-1]
-    out += " data={{ %s }} />" % J(data)[1:-1]
-    return out
+    data = {"image": {"width": w, "height": hh, "name": alt or name, "uri": "@@IMG:%s@@" % name}, "displayMode": "fill"}
+    if not radius or radius == "0px":
+        return '<Image classes="%s" data={{ %s }} />' % (cls, J(data)[1:-1])
+    # Images take no corner radius in Wix, so a rounded container clips them.
+    width = [c for c in cls.split() if c.startswith("w-")]
+    inner = " ".join(c for c in cls.split() if not c.startswith("w-")) + " w-full"
+    return box(['<Image classes="%s" data={{ %s }} />' % (inner, J(data)[1:-1])],
+               cls="%s h-auto min-w-0 flex flex-col overflow-hidden" % (width[0] if width else "w-full"), radius=radius)
 
 
 def box(children, cls="w-full h-auto min-w-0 flex flex-col", bg=None, radius=None, shadow=None, border=None):
